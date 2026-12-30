@@ -1,0 +1,5 @@
+# Preserve exact bytes so docs/checksums.sha256 stays valid on every platform.
+* -text
+*.png binary
+*.jpg binary
+*.svg -text

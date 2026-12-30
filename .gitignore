@@ -1,0 +1,7 @@
+reference/node_modules/
+reference/tests/out/
+node_modules/
+*.log
+!docs/evidence/*.log
+.DS_Store
+Thumbs.db

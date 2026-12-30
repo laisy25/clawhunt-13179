@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232e2923'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' fill='%23f4efe6' text-anchor='middle'%3EM%3C/text%3E%3Ccircle cx='49' cy='18' r='4' fill='%23b05f47'/%3E%3C/svg%3E"
+    />
+    <title>MARGIN 03 · 镜间试衣间</title>
+    <meta
+      name="description"
+      content="MARGIN 03 — 一个原创合成的三维试衣间参考：五件单品、三种体型、实时松量读数。"
+    />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div id="app" data-ready="false">
+      <canvas
+        id="scene"
+        aria-label="三维试衣间场景：一位人台模特站在圆形展台上，穿着当前服装"
+      ></canvas>
+
+      <div id="loader" class="loader" role="status" aria-live="polite">
+        <div class="loader-mark">MARGIN <sup>03</sup></div>
+        <p>正在量体与裁片…</p>
+        <div class="loader-line"><span></span></div>
+      </div>
+
+      <div id="fatal" class="fatal" hidden role="alert">
+        <p class="eyebrow">WEBGL 2</p>
+        <h2>这间试衣间需要 WebGL 2</h2>
+        <p id="fatalMessage">
+          当前浏览器没有可用的 WebGL 2 上下文。请更新 Chrome / Edge，并在系统设置中开启硬件加速后重试。
+        </p>
+      </div>
+
+      <header class="brand">
+        <p class="brand-kicker">SHORELINE ATELIER · CAPSULE 03</p>
+        <h1 class="brand-title">MARGIN <span>03</span></h1>
+        <p class="brand-sub">镜间试衣间 <span class="brand-dot"></span> 5 件单品 · 3 种体型 · 1:1 松量</p>
+      </header>
+      <button id="helpButton" class="round-button" aria-label="说明、快捷键与来源" title="说明与快捷键">?</button>
+
+      <div id="sheet" class="sheet">
+        <div class="sheet-head">
+          <div>
+            <p class="eyebrow">FITTING NOTES</p>
+            <strong>造型与版型</strong>
+          </div>
+          <button id="closeSheet" class="text-button" type="button">完成</button>
+        </div>
+
+        <aside id="controlPanel" class="panel panel-left" aria-label="造型控制">
+          <section class="panel-section">
+            <div class="section-head">
+              <span class="section-index">01</span>
+              <span class="section-label">上装</span>
+              <span class="section-value" id="topValue">—</span>
+            </div>
+            <div id="topOptions" class="option-list" role="group" aria-label="上装款式"></div>
+            <div id="topSwatches" class="swatch-row" role="group" aria-label="上装颜色"></div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-head">
+              <span class="section-index">02</span>
+              <span class="section-label">下装</span>
+              <span class="section-value" id="bottomValue">—</span>
+            </div>
+            <div id="bottomOptions" class="option-list" role="group" aria-label="下装款式"></div>
+            <div id="bottomSwatches" class="swatch-row" role="group" aria-label="下装颜色"></div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-head">
+              <span class="section-index">03</span>
+              <span class="section-label">外套</span>
+              <button id="outerToggle" class="toggle" type="button" aria-pressed="false">
+                <span class="toggle-dot"></span>
+                <span id="outerToggleLabel">不穿</span>
+              </button>
+            </div>
+            <div id="outerSwatches" class="swatch-row" role="group" aria-label="外套颜色"></div>
+          </section>
+
+          <section class="panel-section compact">
+            <div class="section-head">
+              <span class="section-index">04</span>
+              <span class="section-label">尺码</span>
+              <span class="section-value" id="sizeValue">M</span>
+            </div>
+            <div id="sizeOptions" class="segmented" role="group" aria-label="统一尺码"></div>
+          </section>
+
+          <section class="panel-section compact">
+            <div class="section-head">
+              <span class="section-index">05</span>
+              <span class="section-label">体型</span>
+              <span class="section-value" id="bodyValue">标准</span>
+            </div>
+            <div id="bodyOptions" class="body-list" role="group" aria-label="体型预设"></div>
+          </section>
+        </aside>
+
+        <aside id="fitPanel" class="panel panel-right" aria-label="版型读数">
+          <div class="panel-heading">
+            <p class="eyebrow">FIT READINGS</p>
+            <h2>版型读数</h2>
+            <p class="fit-formula">松量 = 成衣净尺寸 − 人体净尺寸</p>
+          </div>
+          <div id="fitSummary" class="fit-summary" aria-live="polite"></div>
+          <div id="fitList" class="fit-list"></div>
+          <div id="fabricNote" class="fabric-note"></div>
+          <div id="bodyReadout" class="body-readout"></div>
+
+          <div class="camera-block">
+            <div class="section-head">
+              <span class="section-label">机位</span>
+              <span class="section-value" id="cameraValue">斜侧</span>
+            </div>
+            <div id="cameraOptions" class="segmented camera-seg" role="group" aria-label="机位预设"></div>
+            <button id="autoRotateButton" class="toggle wide" type="button" aria-pressed="false">
+              <span class="toggle-dot"></span>
+              <span>自动旋转</span>
+            </button>
+          </div>
+
+          <button id="saveLookButton" class="primary save-button" type="button">
+            <span>保存造型</span>
+            <small>1200 × 1500 · PNG</small>
+          </button>
+        </aside>
+      </div>
+
+      <div class="mobile-bar">
+        <button id="openSheet" class="secondary" type="button">调整造型</button>
+        <button id="saveLookMobile" class="primary" type="button">保存造型</button>
+      </div>
+
+      <footer class="hint">
+        <span>拖动旋转</span><span class="hint-sep">/</span><span>滚轮缩放</span><span class="hint-sep">/</span
+        ><span>R 复位</span><span class="hint-sep">/</span><span>P 保存</span>
+      </footer>
+
+      <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle">
+        <div class="help-inner">
+          <p class="eyebrow">MARGIN 03 · A FICTIONAL FITTING ROOM</p>
+          <h2 id="helpTitle">一间虚构的试衣间</h2>
+          <p>
+            “岸线工作室 / SHORELINE ATELIER”与“日常建筑”系列均为本题原创合成的虚构设定，
+            不是真实客户、真实品牌或真实商品。页面由 AI 编码代理制作，没有人类设计师或工程师署名。
+          </p>
+          <h3>操作</h3>
+          <ul class="help-keys">
+            <li><kbd>1</kbd><kbd>2</kbd> 换衬衫 / 针织</li>
+            <li><kbd>3</kbd><kbd>4</kbd> 换西裤 / 半裙</li>
+            <li><kbd>O</kbd> 叠穿风衣 · <kbd>V</kbd> 换体型</li>
+            <li><kbd>F</kbd><kbd>X</kbd><kbd>B</kbd> 正面 / 侧面 / 背面</li>
+            <li><kbd>A</kbd> 自动旋转 · <kbd>R</kbd> 复位 · <kbd>P</kbd> 保存</li>
+            <li>拖动旋转，滚轮缩放；移动端从底部“调整造型”进入面板。</li>
+          </ul>
+          <h3>来源与许可</h3>
+          <p>
+            页面没有外部图片、字体、模型或 HDRI。服装、材质与场景由代码生成；
+            代码采用 MIT 许可，题面、设计稿与参考画面采用 CC0 1.0。第三方依赖只有
+            three.js（MIT）。质检接口为 <code>window.__MARGIN__</code>。
+          </p>
+          <div class="help-actions">
+            <button id="helpClose" class="primary" type="button">知道了</button>
+          </div>
+        </div>
+      </dialog>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+  </body>
+</html>

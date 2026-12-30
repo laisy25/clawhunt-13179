@@ -1,0 +1,165 @@
+{
+  "schema": "margin-fitting/1",
+  "unit": "cm",
+  "collection": {
+    "title": "MARGIN 03",
+    "subtitle": "镜间试衣间",
+    "studio": "岸线工作室 / SHORELINE ATELIER",
+    "season": "CAPSULE 03 — 日常建筑 / EVERYDAY ARCHITECTURE",
+    "note": "虚构系列与虚构工作室，仅用于本题的原创合成示例。"
+  },
+  "body": {
+    "heightCm": 172,
+    "defaultPreset": "standard",
+    "presets": {
+      "slim": {
+        "label": "清瘦",
+        "en": "SLIM",
+        "chest": 82,
+        "waist": 62,
+        "hip": 88
+      },
+      "standard": {
+        "label": "标准",
+        "en": "STANDARD",
+        "chest": 86,
+        "waist": 68,
+        "hip": 94
+      },
+      "curvy": {
+        "label": "丰润",
+        "en": "CURVY",
+        "chest": 96,
+        "waist": 80,
+        "hip": 104
+      }
+    }
+  },
+  "sizes": ["S", "M", "L"],
+  "fitRules": {
+    "easeFormula": "ease = garmentMeasurement - bodyMeasurement (cm, circumference)",
+    "statuses": ["偏紧", "合身", "宽松"],
+    "rule": "ease < targetMin -> 偏紧; targetMin <= ease <= targetMax -> 合身; ease > targetMax -> 宽松",
+    "note": "所有尺码、体型、成衣尺寸均读取本文件；导出版本与页面读数使用同一套数据。"
+  },
+  "garments": {
+    "shirt": {
+      "name": "棱镜衬衫",
+      "en": "PRISM SHIRT",
+      "slot": "top",
+      "fabric": "poplin",
+      "fabricName": "细密府绸",
+      "lengths": { "S": 68, "M": 71, "L": 74 },
+      "hemY": { "S": 0.89, "M": 0.86, "L": 0.83 },
+      "measurements": {
+        "S": { "chest": 92, "waist": 78, "hip": 98, "shoulder": 37, "sleeve": 59 },
+        "M": { "chest": 98, "waist": 84, "hip": 104, "shoulder": 39, "sleeve": 60 },
+        "L": { "chest": 104, "waist": 90, "hip": 110, "shoulder": 41, "sleeve": 61 }
+      },
+      "fitTargets": { "chest": [8, 14], "waist": [8, 14] },
+      "colors": [
+        { "id": "fog", "name": "雾白", "en": "FOG", "hex": "#e7dfd0" },
+        { "id": "indigo", "name": "靛蓝", "en": "INDIGO", "hex": "#40566e" },
+        { "id": "clay", "name": "陶土", "en": "CLAY", "hex": "#b56349" }
+      ]
+    },
+    "knit": {
+      "name": "缓坡针织",
+      "en": "SLOPE KNIT",
+      "slot": "top",
+      "fabric": "rib",
+      "fabricName": "细罗纹",
+      "lengths": { "S": 58, "M": 61, "L": 64 },
+      "hemY": { "S": 0.90, "M": 0.87, "L": 0.84 },
+      "measurements": {
+        "S": { "chest": 86, "waist": 74, "hip": 94, "shoulder": 36, "sleeve": 58 },
+        "M": { "chest": 92, "waist": 80, "hip": 100, "shoulder": 38, "sleeve": 59 },
+        "L": { "chest": 98, "waist": 86, "hip": 106, "shoulder": 40, "sleeve": 60 }
+      },
+      "fitTargets": { "chest": [2, 7], "waist": [2, 7] },
+      "colors": [
+        { "id": "oat", "name": "燕麦", "en": "OAT", "hex": "#c9b99f" },
+        { "id": "moss", "name": "苔绿", "en": "MOSS", "hex": "#707b61" },
+        { "id": "charcoal", "name": "炭黑", "en": "CHARCOAL", "hex": "#34353a" }
+      ]
+    },
+    "trench": {
+      "name": "长堤风衣",
+      "en": "EMBANKMENT TRENCH",
+      "slot": "outer",
+      "fabric": "twill",
+      "fabricName": "斜纹棉",
+      "lengths": { "S": 98, "M": 101, "L": 104 },
+      "hemY": { "S": 0.58, "M": 0.55, "L": 0.52 },
+      "measurements": {
+        "S": { "chest": 98, "waist": 86, "hip": 106, "shoulder": 40, "sleeve": 61 },
+        "M": { "chest": 106, "waist": 94, "hip": 114, "shoulder": 42, "sleeve": 62 },
+        "L": { "chest": 114, "waist": 102, "hip": 122, "shoulder": 44, "sleeve": 63 }
+      },
+      "fitTargets": { "chest": [10, 18], "waist": [12, 20] },
+      "colors": [
+        { "id": "sand", "name": "风衣米", "en": "SAND", "hex": "#c7ae87" },
+        { "id": "olive", "name": "深橄榄", "en": "OLIVE", "hex": "#5c634d" },
+        { "id": "navy", "name": "夜蓝", "en": "NAVY", "hex": "#33425b" }
+      ]
+    },
+    "trousers": {
+      "name": "直尺西裤",
+      "en": "RULER TROUSERS",
+      "slot": "bottom",
+      "fabric": "twill",
+      "fabricName": "斜纹棉",
+      "lengths": { "S": 68, "M": 71, "L": 74 },
+      "hemY": { "S": 0.12, "M": 0.09, "L": 0.06 },
+      "measurements": {
+        "S": { "waist": 66, "hip": 94, "thigh": 56, "inseam": 68 },
+        "M": { "waist": 74, "hip": 102, "thigh": 60, "inseam": 71 },
+        "L": { "waist": 82, "hip": 110, "thigh": 64, "inseam": 74 }
+      },
+      "fitTargets": { "waist": [0, 6], "hip": [4, 10] },
+      "colors": [
+        { "id": "graphite", "name": "炭灰", "en": "GRAPHITE", "hex": "#3c3e42" },
+        { "id": "khaki", "name": "沙卡其", "en": "KHAKI", "hex": "#b3a084" },
+        { "id": "indigo", "name": "靛蓝", "en": "INDIGO", "hex": "#31435c" }
+      ]
+    },
+    "skirt": {
+      "name": "钟形半裙",
+      "en": "BELL SKIRT",
+      "slot": "bottom",
+      "fabric": "crepe",
+      "fabricName": "细绉呢",
+      "lengths": { "S": 52, "M": 55, "L": 58 },
+      "hemY": { "S": 0.54, "M": 0.51, "L": 0.48 },
+      "measurements": {
+        "S": { "waist": 66, "hip": 98, "hem": 118 },
+        "M": { "waist": 74, "hip": 106, "hem": 128 },
+        "L": { "waist": 82, "hip": 114, "hem": 138 }
+      },
+      "fitTargets": { "waist": [0, 6], "hip": [4, 10] },
+      "colors": [
+        { "id": "caramel", "name": "焦糖", "en": "CARAMEL", "hex": "#a76c47" },
+        { "id": "ink", "name": "墨黑", "en": "INK", "hex": "#2f3034" },
+        { "id": "mist", "name": "雾蓝", "en": "MIST", "hex": "#8b9aa8" }
+      ]
+    }
+  },
+  "slotOrder": {
+    "top": ["shirt", "knit"],
+    "bottom": ["trousers", "skirt"],
+    "outer": ["trench"]
+  },
+  "defaults": {
+    "size": "M",
+    "body": "standard",
+    "top": "shirt",
+    "bottom": "trousers",
+    "outer": null,
+    "colorIndex": { "top": 0, "bottom": 0, "outer": 0 }
+  },
+  "look": {
+    "width": 1200,
+    "height": 1500,
+    "minBytes": 80000
+  }
+}

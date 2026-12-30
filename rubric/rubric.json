@@ -1,0 +1,212 @@
+{
+  "title": "MARGIN 03 · 镜间试衣间",
+  "type": "Visual Coding 3D scene · 服装试穿 · 中等",
+  "version": "1.0.0",
+  "result_type": "binary",
+  "pass_rule": "All 26 criteria are mandatory. Any 否 fails the item and must cite the criterion ID plus reproducible evidence.",
+  "groups": {
+    "visual": 6,
+    "functional": 11,
+    "quantitative": 5,
+    "provenance": 4
+  },
+  "criteria": [
+    {
+      "id": "V1",
+      "group": "视觉",
+      "condition": "默认状态在 1280×720 显示完整头到脚人台与衬衫+西裤；头、脚、手未被视口或面板裁掉；默认没有外套。",
+      "check": "不交互等待 ready；读 getState().look/garmentIds；对照 inputs/reference/look-05-desktop-1280x720.png。",
+      "reference": "通过；默认 shirt+trousers，人台约 556 px / 720 px（77%）。"
+    },
+    {
+      "id": "V2",
+      "group": "视觉",
+      "condition": "画面是有纵深的 3D 工作室：圆形展台、拱形背景、吊灯、地面黄铜线环和接触阴影均可见；正/侧机位下袖子、躯干、下装有厚度而非平面卡片。",
+      "check": "检查参考帧；切换正面/侧面/背面机位并对比截图；在 src/scene.js 核对五件场景元素。",
+      "reference": "通过；五件元素齐全；正/侧/背机位到达 0 / π/2 / π rad。"
+    },
+    {
+      "id": "V3",
+      "group": "视觉",
+      "condition": "风衣为开襟叠穿：正面可见当前上装与下装；袖、腰带、扣子、门襟、口袋可辨；风衣不穿身、不错误遮挡基础层；关闭外套后基础层完整。",
+      "check": "开/关外套各截一张 1600×1000 或 1280×720；检查开襟、腰带/扣位/口袋；对照 inputs/reference/look-02-trench-1600x1000.png 与 look-01。",
+      "reference": "通过；开襟、腰带+扣、双排扣、翻领、两只翻盖口袋、袖口可见；叠加/移除像素变化约 3.0%。"
+    },
+    {
+      "id": "V4",
+      "group": "视觉",
+      "condition": "五个单品各有恰 3 个色块；色块 label/--swatch/状态 hex 与 fitting-data.json 一致；换色实际改变材质颜色（截图差异 ≥0.5%）；四种材质可见纹理；无外部图片/字体/模型/HDRI。",
+      "check": "逐一点击 3 色块并读 getState().colors；抓换色前后截图做像素差；核对 src/fabrics.js 仅 CanvasTexture；检查网络请求。",
+      "reference": "通过；15 个色值逐一来自 JSON；陶土衬衫换色差异化；运行时 3 个同源请求、0 外部。"
+    },
+    {
+      "id": "V5",
+      "group": "视觉",
+      "condition": "尺码与体型不是只改数字：S→L 上装外轮廓变宽 ≥4 mm 且衣长下降；体型 preset 切换后胸/腰/臀 3D 轮廓变化，可用 bbox 或截图复核。",
+      "check": "固定 top/bottom 与机位，分别切 S 与 L，读 garments[].bbox 并比较截图；切换清瘦/标准/丰润，比较体态与读数；核对 hemY 与 measurements。",
+      "reference": "通过；针织 L 外宽 0.536 m、S 0.526 m（+10 mm）；slim→curvy 衬衫胸围松量 +16→+2 且几何同步重建。"
+    },
+    {
+      "id": "V6",
+      "group": "视觉",
+      "condition": "1280×720 与 390×844 下头脚完整可见且不与面板/底栏重叠；390×844 默认抽屉收起、无横向溢出、底部“调整造型/保存造型”可见，抽屉打开后控件可滚动到达。",
+      "check": "两个视口截图；390×844 读 scrollWidth <= innerWidth；开/关抽屉并检查底栏、选项可见性。",
+      "reference": "通过；见参考帧 look-05、06、07；移动端横向溢出 0，触屏切换生效。"
+    },
+    {
+      "id": "F1",
+      "group": "功能",
+      "condition": "无需点击即可完成加载：loader 消失、getState().ready=true、默认造型可见、无 error/fatal；readyMs < 5000。",
+      "check": "新开页面等待 ready；读 readyMs、error、loader.hidden；检查控制台无 error。",
+      "reference": "通过；955 ms；首帧非空；无 console error。"
+    },
+    {
+      "id": "F2",
+      "group": "功能",
+      "condition": "上装可在衬衫/针织间切换、下装可在西裤/半裙间切换；旧网格移除、新网格出现、aria-pressed 与 fit 行更新；同槽不会残留两件。",
+      "check": "点击四个选项并读 getState().garmentIds/look/fit；抓切换前后截图。",
+      "reference": "通过；切换后同槽仅一件；knit 1.3%、skirt 8.0% 画面变化。"
+    },
+    {
+      "id": "F3",
+      "group": "功能",
+      "condition": "S/M/L 重建所有在穿服装并重算 fit；标准体型 M 衬衫 +12 合身/+16 宽松，S 针织 +0 偏紧/+6 合身，L 针织 +12 宽松/+18 宽松；90 个显示维度无 NaN。",
+      "check": "切 S/M/L 读 fit；执行 npm test；核对 45 组覆盖与边界测试。",
+      "reference": "通过；12/12 单测（45 组、边界、单调）；浏览器读数逐一匹配。"
+    },
+    {
+      "id": "F4",
+      "group": "功能",
+      "condition": "每个在用槽位有 3 个色块；选色改变该槽材质颜色、aria-pressed、colors[slot] 与 fit 色点；外套未叠穿时其色块显示但 disabled。",
+      "check": "点击 top/bottom/outer 色块；读状态与 DOM；检查 disabled。",
+      "reference": "通过；15 色可选，外套关闭时 3 个禁用；陶土换色、aria 与 fit 色点同步。"
+    },
+    {
+      "id": "F5",
+      "group": "功能",
+      "condition": "外套开关添加/移除开襟风衣；fit 行 2→3→2；移除后基础层完整；aria-pressed 同步。",
+      "check": "点击外套开关或按 O；检查 state、.fit-item、aria 和两张截图。",
+      "reference": "通过；3 条 fit 行；trench M +20 宽松/+26 宽松；开关过程无重复网格。"
+    },
+    {
+      "id": "F6",
+      "group": "功能",
+      "condition": "3 个体型预设均可切换并重建人台+服装；读数随体型改变（slim 衬衫 M 胸围 +16 宽松；curvy +2 偏紧）；摘要计数更新。",
+      "check": "点击体型按钮；读 bodyPreset/fit/fitSummary；截图检查轮廓。",
+      "reference": "通过；slim/curvy 读数与几何同步；curvy 摘要至少 1 个偏紧。"
+    },
+    {
+      "id": "F7",
+      "group": "功能",
+      "condition": "120–130 px 水平拖动改变方位角 ≥0.2 rad 且像素差 ≥2%；滚轮改变距离；正/侧/背/复位按钮到达目标；自动旋转可开关并稳定停止。",
+      "check": "对 canvas 真实拖动/滚轮；读 camera；点击四个机位；开关自动旋转并等待比较。",
+      "reference": "通过；拖动 0.7 rad / 39.1%；机位 0/1.571/3.142/0.183 rad；关闭后 700 ms 方位差 <0.005 rad。"
+    },
+    {
+      "id": "F8",
+      "group": "功能",
+      "condition": "保存造型（按钮/P/API）下载 1200×1500 PNG、≥80,000 bytes、含内容且无 UI；记录 lastLook；保存后相机/视口/造型/自动旋转恢复。",
+      "check": "用按钮/P 触发下载；pngjs 读尺寸/像素；比较保存前后 camera、viewport、look；检查文件名与 toast。",
+      "reference": "通过；516,327 bytes；1200×1500；无 UI；相机与 1280×720 视口恢复；MARGIN03_*.png。"
+    },
+    {
+      "id": "F9",
+      "group": "功能",
+      "condition": "键盘 1/2/3/4/O/V/F/X/B/R/A/P/? 生效且不干扰文本输入；帮助为原生 dialog，含虚构与 AI 披露，Esc/背景可关；焦点可见，按钮有 aria-pressed。",
+      "check": "逐键读状态；开/关帮助；Tab 检查焦点；读 DOM 属性。",
+      "reference": "通过；快捷键、帮助、Esc、aria-pressed 全部实测；帮助文本含“虚构”与“AI”。"
+    },
+    {
+      "id": "F10",
+      "group": "功能",
+      "condition": "390×844 有固定底栏；抽屉默认 visibility:hidden，经“调整造型”打开，触屏可选、经“完成”关闭；横向溢出 0；全程无 console error/失败请求。",
+      "check": "移动 context（390×844、DPR 2、touch）复测；读 scrollWidth、class/visibility、底栏；tap 选项。",
+      "reference": "通过；无横向溢出；抽屉开/关；触屏 top 改为 knit；0 console error。"
+    },
+    {
+      "id": "F11",
+      "group": "功能",
+      "condition": "运行韧性与清洁度全成立：reduced-motion 初始不自动旋转且机位瞬时；WebGL2 强制失败时有可读回退不白屏；无外部/失败请求与 console error；30 s 自动旋转 soak 后仍 ready；无 cookie/localStorage/sessionStorage。",
+      "check": "新建 reducedMotion、WebGL 屏蔽、普通三个 context 复测；运行 30 s；收集 console/request 并检查存储。",
+      "reference": "通过；reduced/side 瞬时；fallback 文本含 WebGL 2；30 s 后 ready；0 错误/0 外部/0 存储。"
+    },
+    {
+      "id": "Q1",
+      "group": "定量",
+      "condition": "新页面 5,000 ms 内 ready；首个非空帧包含场景（非纯色）。",
+      "check": "冷启动测 goto→ready；抓首帧统计暗/亮像素与量化颜色。",
+      "reference": "通过；955 ms；暗像素 6.99%、亮像素 81.89%、357 量化色。"
+    },
+    {
+      "id": "Q2",
+      "group": "定量",
+      "condition": "45 组（3 体型×5 单品×3 尺码）松量、目标、状态全部可复算且无 NaN；ease 等于 targetMin/targetMax 均判合身；默认 +12 合身/+16 宽松/+6 合身/+8 合身。",
+      "check": "npm test 运行 12 项；浏览器读取默认与代表组合；检查阈值边界。",
+      "reference": "通过；12/12，含 45 组、边界、S<M<L、slim/curvy 代表样例。"
+    },
+    {
+      "id": "Q3",
+      "group": "定量",
+      "condition": "S→L 的几何变化可测：针织外轮廓宽至少 +4 mm（参考 +10 mm），下摆 y 由 0.90 降至 0.84 m；体型切换改变胸/腰/臀截面。",
+      "check": "固定造型读 garments[].bbox 与 fitting-data.json 的 hemY；截图侧证。",
+      "reference": "通过；0.536 vs 0.526 m；下摆 0.90/0.87/0.84 m；slim→curvy 3D 轮廓变化。"
+    },
+    {
+      "id": "Q4",
+      "group": "定量",
+      "condition": "导出图为 1200×1500、≥80,000 bytes、非空且不含 UI；lastLook 与实际下载一致。",
+      "check": "触发保存；pngjs 检查；统计像素、量化色和左上角深色占比；比对文件名。",
+      "reference": "通过；1200×1500，516,327 bytes，暗 4.23%、亮 74.97%、347 色；左上角深色 <5%。"
+    },
+    {
+      "id": "Q5",
+      "group": "定量",
+      "condition": "参考环境（Chrome 159 / RTX 5060 Laptop / ANGLE D3D11）下默认与最重造型 draw calls ≤160、三角形 ≤200,000、平均帧间隔 ≤33.4 ms；报告环境。",
+      "check": "读 getState().renderer 与 avgFrameMs；30 s soak；记录浏览器/GPU/视口；不把其他硬件当承诺。",
+      "reference": "通过；默认 46 calls/37,904 tris；最重 63/50,492；平均 4.18 ms；30 s soak 约 240.0 fps。"
+    },
+    {
+      "id": "P1",
+      "group": "来源",
+      "condition": "同一目录/仓库含四部分（原始需求、输入素材、参考成品、rubric）；README 用相对路径指到每部分；reference 可构建、可运行。",
+      "check": "读取 README 与文件树；执行 npm ci && npm run build；按说明启动。",
+      "reference": "通过；README 四部分路径表；brief/、inputs/、reference/、rubric/ 均在仓库内。"
+    },
+    {
+      "id": "P2",
+      "group": "来源",
+      "condition": "素材、代码、第三方依赖逐项有来源和许可：原创 CC0、代码 MIT、three.js MIT；依赖版本在 package-lock/THIRD_PARTY_NOTICES；asset-manifest 与 checksums 可核；无未列外部图片/字体/模型/音频/数据。",
+      "check": "对照 manifest、许可证、NOTICE、lockfile、源码与网络请求；搜索外来路径/URL。",
+      "reference": "通过；15 色、7 帧、代码与文档均列清单；运行时 3 个同源请求；无第三方素材。"
+    },
+    {
+      "id": "P3",
+      "group": "来源",
+      "condition": "许可证明确允许 AI 训练、评测、修改、再分发与衍生；无 NC/ND/NoAI 条款；第三方限制已披露。",
+      "check": "阅读 LICENSE、LICENSE-ASSETS.md、THIRD_PARTY_NOTICES.md、docs/provenance.md。",
+      "reference": "通过；MIT+CC0 明确覆盖训练/评测/改写；three.js MIT 与 dev 工具，无附加限制。"
+    },
+    {
+      "id": "P4",
+      "group": "来源",
+      "condition": "来源披露真实：岸线工作室与系列明确为虚构；本件标明 AI 编写、无人类设计师/工程师署名；不声称真实委托脱敏或已满足“从业者按真实项目制作”；无真实客户/生产/PII/凭证/未授权内容；素材为本单新作；已实测与计划未混淆。",
+      "check": "阅读 docs/provenance.md、brief/original-request.md、reference/index.html 帮助文本、docs/verification.md；抽查素材与仓库历史；核对未验证清单。",
+      "reference": "通过；四处一致披露；无真实数据；明确列出未验证项（Firefox/Safari、实体手机、真实低端 GPU、独立视觉评审）。"
+    }
+  ],
+  "self_check": {
+    "author_independent": false,
+    "unit_tests": 12,
+    "browser_checks": 69,
+    "reference_pass": "26/26 author self-check; visual items still require an independent reviewer",
+    "environment": "Windows 11, Node 24.14.0, npm 11.9.0, Chrome 159.0.8154.113, WebGL2/ANGLE D3D11, NVIDIA GeForce RTX 5060 Laptop GPU",
+    "unverified": [
+      "Firefox",
+      "Safari",
+      "physical touch device",
+      "screen reader",
+      "low-end integrated GPU frame rate",
+      "independent visual review"
+    ]
+  }
+}
