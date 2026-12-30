@@ -6,7 +6,7 @@
     "arch": "x64",
     "browser": "159.0.8154.113",
     "viewport": "1280x720",
-    "browserPath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+    "browserPath": "Google Chrome (system install; path omitted; override with CHROME_PATH)"
   },
   "checks": [
     "ready in 955 ms (< 5000 ms), loader dismissed",
